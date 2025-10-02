@@ -3,41 +3,70 @@ package com.senai.eventsmanager.dto;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.senai.eventsmanager.enums.UsuarioEnum;
+import com.senai.eventsmanager.validation.AqueleQueNaoDeveSerNomeado;
+import com.senai.eventsmanager.validation.DeveTerGato;
+import com.senai.eventsmanager.validation.DeveTerNumeros;
+import com.senai.eventsmanager.validation.DeveTerPalavraPalindromo;
+import com.senai.eventsmanager.validation.DeveTerSalmo;
+import com.senai.eventsmanager.validation.DeveTerUmaSenha;
+import com.senai.eventsmanager.validation.DeveTerVogal;
+import com.senai.eventsmanager.validation.HolandaFinlandes;
+import com.senai.eventsmanager.validation.TintaAmarela;
+
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.Date;
 
+import org.hibernate.validator.constraints.br.CPF;
+
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class UsuarioDTO {
 
-    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
-    private Long id;
+    // @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    // private Long id;
     
-    @NotBlank(message = "O email deve ser preenchido")
-    @Email(message = "Email inválido")
-    private String email;
+    // @NotBlank(message = "O email deve ser preenchido")
+    // @Email(message = "Email inválido")
+    // private String email;
 
-    @NotBlank(message = "A senha deve ser preenchida")
+    @DeveTerNumeros
+    @DeveTerSalmo
+    @DeveTerUmaSenha
+    @DeveTerVogal
+    @HolandaFinlandes
+    @AqueleQueNaoDeveSerNomeado
+    @DeveTerPalavraPalindromo
+    @TintaAmarela
+    @DeveTerGato
     private String senha;
 
-    @NotBlank(message = "O nome deve ser preenchido")
-    @Size(max = 150, min = 3, message = "O nome deve ter no máximo 150 caracteres")
-    private String nome;
+    // @NotBlank(message = "O nome deve ser preenchido")
+    // @Size(max = 150, min = 3, message = "O nome deve ter no máximo 150 caracteres")
+    // private String nome;
 
-    @JsonFormat(pattern = "###.###.###-##")
-    @NotBlank(message = "O CPF deve ser preenchido")
-    private String cpf;
+    // @NotBlank(message = "O CPF deve ser preenchido")
+    // @CPF
+    // private String cpf;
 
-    @NotBlank(message = "O telefone deve ser preenchido")
-    @Size(max = 15, message = "O telefone deve ter no máximo 15 caracteres")
-    private String telefone;
+    // @NotBlank(message = "O telefone deve ser preenchido")
+    // @Size(max = 15, message = "O telefone deve ter no máximo 15 caracteres")
+    // private String telefone;
 
-    @NotNull(message = "O tipo do usuário deve ser preenchido")
-    private UsuarioEnum tipo;
+    // @NotNull(message = "O tipo do usuário deve ser preenchido")
+    // private UsuarioEnum tipo;
 
-    @JsonFormat(pattern = "dd/MM/yyyy")
-    @NotNull(message = "A data de nascimento deve ser preenchida")
-    private Date dataNascimento;
+    // @JsonFormat(pattern = "dd/MM/yyyy")
+    // @NotNull(message = "A data de nascimento deve ser preenchida")
+    // private Date dataNascimento;
 
 }

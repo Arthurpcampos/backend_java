@@ -12,8 +12,18 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/evento")
 public class EventoController {
+
     @Autowired
     EventoService service;
+
+    ///api/v1/evento/calendario/2025-10-01/2025-10-31
+    @GetMapping("/calendario/{dataInicio}/{dataFim}")
+    public List<EventoDTO> calendario(
+        @PathVariable String dataInicio,
+        @PathVariable String dataFim
+    ){
+        return service.calendario(dataInicio, dataFim);
+    }
 
     @GetMapping("/{id}")
     public EventoDTO findById(@PathVariable("id") Long id){
