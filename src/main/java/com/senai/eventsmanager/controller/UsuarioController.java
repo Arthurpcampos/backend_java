@@ -1,6 +1,7 @@
 package com.senai.eventsmanager.controller;
 
 import com.senai.eventsmanager.dto.UsuarioDTO;
+import com.senai.eventsmanager.enums.UsuarioEnum;
 import com.senai.eventsmanager.service.UsuarioService;
 
 import jakarta.validation.Valid;
@@ -14,8 +15,14 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/usuario")
 public class UsuarioController {
+
     @Autowired
     private UsuarioService service;
+
+    @GetMapping("/filtro/{tipo}")
+    public List<UsuarioDTO> filtro(@PathVariable("tipo") UsuarioEnum tipo){
+        return service.findByTipo(tipo);        
+    }
 
     @GetMapping("/{id}")
     public UsuarioDTO findById(@PathVariable("id") Long id){
@@ -30,7 +37,7 @@ public class UsuarioController {
     @PostMapping
     public UsuarioDTO save(
             @RequestBody @Valid UsuarioDTO usuarioCreateDTO ){
-        return usuarioCreateDTO;
+        return service.save(usuarioCreateDTO);
     }
 
     @PutMapping("/{id}")

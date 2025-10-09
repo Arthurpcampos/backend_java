@@ -2,9 +2,12 @@ package com.senai.eventsmanager.service;
 
 import com.senai.eventsmanager.dto.UsuarioDTO;
 import com.senai.eventsmanager.entity.Usuario;
+import com.senai.eventsmanager.enums.UsuarioEnum;
 import com.senai.eventsmanager.repository.UsuarioRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +16,23 @@ import java.util.List;
 public class UsuarioService {
 
     @Autowired
-    UsuarioRepository repository;
+    private UsuarioRepository repository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    
+
+    public List<UsuarioDTO> findByTipo(UsuarioEnum tipo){
+        List<Usuario> usuarios = repository.findByTipo(tipo);
+
+        List<UsuarioDTO> usuarioDTOs = new ArrayList<>();
+        for(Usuario usuario : usuarios){
+            usuarioDTOs.add(toDto(usuario));
+        }
+
+        return usuarioDTOs;
+    }
 
     public UsuarioDTO findById(Long id) {
         Usuario usuario = repository.findById(id).orElseThrow();
@@ -22,6 +41,10 @@ public class UsuarioService {
 
     public UsuarioDTO save(UsuarioDTO usuarioDto) {
         Usuario usuario = toEntity(usuarioDto);
+        //CRIPTOGRAFAR A SENHA
+        String senhaCriptografada = passwordEncoder.encode(usuarioDto.getSenha());
+        usuario.setSenha(senhaCriptografada);
+        
         usuario = repository.save(usuario);
         return toDto(usuario);
     }
