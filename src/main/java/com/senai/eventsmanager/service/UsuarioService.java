@@ -21,6 +21,18 @@ public class UsuarioService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    public boolean autenticar(String email, String senha){
+        Usuario usuario = repository.findByEmail(email);
+
+        if(usuario != null){
+            String senhaNoBanco = usuario.getSenha();
+
+            return passwordEncoder.matches(senha, senhaNoBanco);            
+        }
+
+        return false;
+    }
+
     
 
     public List<UsuarioDTO> findByTipo(UsuarioEnum tipo){
