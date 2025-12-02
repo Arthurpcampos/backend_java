@@ -66,7 +66,7 @@ public class UsuarioDTO {
     @NotNull(message = "O tipo do usuário deve ser preenchido")
     private UsuarioEnum tipo;
 
-    @JsonFormat(pattern = "dd/MM/yyyy")
+    @JsonFormat(pattern = "dd-MM-yyyy")
     @NotNull(message = "A data de nascimento deve ser preenchida")
     private Date dataNascimento;
 

@@ -37,11 +37,11 @@ public class EventoDTO {
     private String local;
 
     @NotNull(message = "A data de início deve ser preenchida")
-    @JsonFormat(pattern = "dd/MM/yyyy HH:mm")
+   // @JsonFormat(pattern = "dd-MM-yyyy HH:mm")
     private LocalDateTime dataInicio;
     
     @NotNull(message = "A data de finalização deve ser preenchida")
-    @JsonFormat(pattern = "dd/MM/yyyy HH:mm")
+    //@JsonFormat(pattern = "dd-MM-yyyy HH:mm")
     private LocalDateTime dataFinal;
 
     private String linkEvento;
